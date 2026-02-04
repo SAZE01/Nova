@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+
+  <title>NovaStore — Paiement</title>
+  <meta name="description" content="Finalisez votre commande et ouvrez WhatsApp avec le récapitulatif." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Retour à la boutique">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NovaStore</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation">
+        <a href="index.html#products">Produits</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-ghost" href="index.html" aria-label="Retour">Retour</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1 class="section-title">Paiement</h1>
+          <p class="section-subtitle">Renseignez vos informations puis ouvrez WhatsApp pour confirmer la commande.</p>
+        </div>
+
+        <div class="checkout-page">
+          <div class="card checkout-form" aria-label="Informations client">
+            <div class="card-head">
+              <h3>Vos informations</h3>
+              <p class="muted">Obligatoire : nom</p>
+            </div>
+
+            <div class="card-body">
+              <label class="field">
+                <span class="field__label">Nom complet *</span>
+                <input class="field__input" id="fullName" type="text" placeholder="Votre nom" autocomplete="name" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Téléphone (optionnel)</span>
+                <input class="field__input" id="phone" type="tel" placeholder="+212..." autocomplete="tel" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Adresse (optionnel)</span>
+                <input class="field__input" id="address" type="text" placeholder="Adresse, ville..." autocomplete="street-address" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Note (optionnel)</span>
+                <input class="field__input" id="note" type="text" placeholder="Ex: Couleur, taille, instructions..." />
+              </label>
+
+              <div class="checkout-actions">
+                <button class="btn btn-primary" id="confirmBtn" type="button">Commander sur WhatsApp</button>
+                <a class="btn btn-ghost" href="index.html">Continuer vos achats</a>
+              </div>
+
+              <p class="muted small" id="checkoutHint" style="margin: 10px 0 0;">
+                Votre commande sera envoyée au numéro WhatsApp du magasin.
+              </p>
+            </div>
+          </div>
+
+          <div class="card checkout-summary" aria-label="Récapitulatif">
+            <div class="card-head">
+              <h3>Récapitulatif</h3>
+              <p class="muted">Articles et totaux</p>
+            </div>
+
+            <div class="card-body">
+              <div id="summaryItems"></div>
+              <p class="empty" id="summaryEmpty" hidden>Votre panier est vide.</p>
+
+              <div class="totals" aria-label="Totaux">
+                <div class="totals-row"><span>Sous-total</span><span id="sumSubtotal">0,00 DH</span></div>
+                <div class="totals-row"><span>Taxe</span><span id="sumTax">0,00 DH</span></div>
+                <div class="totals-row"><span>Livraison</span><span id="sumShipping">0,00 DH</span></div>
+                <div class="totals-row totals-row--grand"><span>Total</span><span id="sumTotal">0,00 DH</span></div>
+              </div>
+
+              <div style="margin-top: 14px;">
+                <div class="muted small" style="margin-bottom: 8px;">Dernières commandes</div>
+                <div id="orderHistory"></div>
+                <p class="empty" id="orderHistoryEmpty" hidden>Aucune commande enregistrée pour le moment.</p>
+              </div>
+
+              <p class="muted small" style="margin: 10px 0 0;">
+                ID de commande et date seront ajoutés automatiquement.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="muted small">© <span id="year"></span> NovaStore. Tous droits réservés. — Réalisé par Salma Zelmati.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="catalog.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

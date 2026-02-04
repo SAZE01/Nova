@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+
+  <title>NovaStore — Boutique</title>
+  <meta name="description" content="NovaStore — achetez l’essentiel et la tech, puis commandez rapidement sur WhatsApp." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Aller en haut">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NovaStore</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+        <svg class="menu-btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M4 6.5a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm0 5.5a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm1 4.5a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5Z"/>
+        </svg>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#products">Produits</a>
+        <button class="nav-cart-btn" id="navCartBtn" type="button">Panier</button>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="cart-icon" id="openCartBtn" type="button" aria-label="Ouvrir le panier" aria-live="polite">
+        <svg class="cart-icon__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M7.5 18a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM6.2 6h15.3a1 1 0 0 1 .98 1.2l-1.2 6A2 2 0 0 1 19.32 15H8.1a2 2 0 0 1-1.96-1.6L4.4 3.8H2a1 1 0 1 1 0-2h3.2a1 1 0 0 1 .98.8L6.2 6Zm1.32 7h11.8l.9-5H6.8l.72 3.6a1 1 0 0 0 .98.8Z"/>
+        </svg>
+        <span class="cart-icon__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Votre boutique de confiance pour l’essentiel & la tech.</h1>
+          <p class="hero-subtitle">
+            Parcourez nos produits, ajoutez ce dont vous avez besoin, puis passez commande sur WhatsApp en quelques minutes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Voir les produits</a>
+            <button class="btn btn-ghost" id="heroCartBtn" type="button">Voir le panier</button>
+          </div>
+
+          <p class="muted" style="margin: 14px 0 0;">Totaux clairs • Support rapide • Commande WhatsApp</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Produits</h2>
+          <p class="section-subtitle"></p>
+        </div>
+
+        <div class="grid" id="productGrid" aria-label="Liste des produits"></div>
+      </div>
+    </section>
+  </main>
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <button class="drawer-backdrop" id="cartBackdrop" type="button" aria-label="Fermer le panier"></button>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Panier">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title">Votre panier</h3>
+          <p class="muted small" style="margin: 4px 0 0;">Vérifiez les articles et finalisez sur WhatsApp.</p>
+        </div>
+
+        <button class="btn btn-ghost" id="closeCartBtn" type="button">Fermer</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="card cart-items" aria-label="Articles du panier">
+          <div class="card-head">
+            <h3>Articles</h3>
+            <button class="link" type="button" id="clearCartBtn">Vider le panier</button>
+          </div>
+
+          <div id="cartItems"></div>
+
+          <p class="empty" id="cartEmpty" hidden>Votre panier est vide. Ajoutez des produits pour continuer.</p>
+        </div>
+
+        <div class="card checkout" aria-label="Commande">
+          <div class="card-head">
+            <h3>Commande</h3>
+            <p class="muted">Commande via WhatsApp</p>
+          </div>
+
+          <div class="totals" aria-label="Totaux">
+            <div class="totals-row"><span>Sous-total</span><span id="subtotal">0,00 DH</span></div>
+            <div class="totals-row"><span>Taxe</span><span id="tax">0,00 DH</span></div>
+            <div class="totals-row"><span>Livraison</span><span id="shipping">0,00 DH</span></div>
+            <div class="totals-row totals-row--grand"><span>Total</span><span id="grandTotal">0,00 DH</span></div>
+          </div>
+
+          <div class="checkout-actions">
+            <a class="btn btn-primary" id="checkoutBtn" href="checkout.html">Passer au paiement</a>
+          </div>
+
+          <p class="muted small" style="padding: 0 14px;">Nous vous demanderons vos informations puis ouvrirons WhatsApp.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">NovaStore</span>
+        </div>
+        <p class="muted">
+          Produits de qualité, prix clairs et commande rapide sur WhatsApp.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:Salma.zelmati@uit.ac.ma">Salma.zelmati@uit.ac.ma</a></li>
+          <li><a href="tel:+212612716439">+212 612-716439</a></li>
+          <li><a href="#top">Retour en haut</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="muted small">© <span id="year"></span> NovaStore. Tous droits réservés. — Réalisé par Salma Zelmati.</p>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
